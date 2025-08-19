@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegetable Learning Hub - Botanical Names & Families</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <h1 class="header__title">🥬 Vegetable Learning Hub</h1>
+                <p class="header__subtitle">Master botanical names, families, and chromosome numbers of 81+ vegetables</p>
+            </div>
+        </header>
+
+        <!-- Controls -->
+        <div class="controls">
+            <div class="container">
+                <div class="controls__wrapper">
+                    <div class="search-container">
+                        <input type="text" id="searchInput" class="form-control" placeholder="Search vegetables, botanical names, or families...">
+                    </div>
+                    <div class="filter-container">
+                        <select id="familyFilter" class="form-control">
+                            <option value="">All Families</option>
+                        </select>
+                    </div>
+                    <div class="sort-container">
+                        <select id="sortSelect" class="form-control">
+                            <option value="name">Sort by Name</option>
+                            <option value="family">Sort by Family</option>
+                            <option value="chromosomes">Sort by Chromosomes</option>
+                        </select>
+                    </div>
+                    <button id="randomBtn" class="btn btn--secondary">🎲 Random Vegetable</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Navigation -->
+        <nav class="tab-nav">
+            <div class="container">
+                <div class="tab-nav__wrapper">
+                    <button class="tab-btn active" data-tab="vegetables">All Vegetables</button>
+                    <button class="tab-btn" data-tab="tips">Learning Tips</button>
+                    <button class="tab-btn" data-tab="quiz">Quiz</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <!-- Vegetables Tab -->
+                <div id="vegetables-tab" class="tab-content active">
+                    <div class="results-info">
+                        <p id="resultsCount" class="results-count"></p>
+                    </div>
+                    <div id="vegetableGrid" class="vegetable-grid">
+                        <!-- Vegetable cards will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Learning Tips Tab -->
+                <div id="tips-tab" class="tab-content">
+                    <div class="tips-section">
+                        <h2>Memory Techniques for Learning Botanical Names</h2>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>🧠 Breaking Names into Syllables</h3>
+                                <p>Break complex botanical names into smaller parts. For example:</p>
+                                <ul>
+                                    <li><em>Brassica oleracea</em> → "BRASS-i-ca oh-ler-AY-see-ah"</li>
+                                    <li><em>Solanum lycopersicum</em> → "so-LAH-num ly-co-PER-si-cum"</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>🔗 Creating Associations</h3>
+                                <p>Connect botanical names to familiar words or create stories:</p>
+                                <ul>
+                                    <li><em>Allium cepa</em> (Onion) → "ALL-ium makes you CRY-pa"</li>
+                                    <li><em>Cucumis sativus</em> (Cucumber) → "COOL-cumis for SALAD-tivus"</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>👨‍👩‍👧‍👦 Grouping by Families</h3>
+                                <p>Learn vegetables by their botanical families to see patterns:</p>
+                                <ul>
+                                    <li><strong>Brassicaceae:</strong> Cabbage, Broccoli, Cauliflower, Kale (all Brassica oleracea varieties)</li>
+                                    <li><strong>Solanaceae:</strong> Tomato, Potato, Eggplant, Peppers (nightshade family)</li>
+                                    <li><strong>Cucurbitaceae:</strong> Cucumber, Squash, Pumpkin, Melons (gourd family)</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>🔁 Repetition and Flashcards</h3>
+                                <p>Use the random vegetable generator and quiz features regularly:</p>
+                                <ul>
+                                    <li>Study 5-10 vegetables daily using the random generator</li>
+                                    <li>Take quizzes to test your knowledge</li>
+                                    <li>Focus on one family at a time</li>
+                                    <li>Review chromosome numbers as they often follow family patterns</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>🧬 Understanding Chromosome Patterns</h3>
+                                <p>Notice chromosome number patterns within families:</p>
+                                <ul>
+                                    <li>Most Brassica oleracea varieties have 2n=18</li>
+                                    <li>Allium species often have 2n=16</li>
+                                    <li>Many Fabaceae species have 2n=22</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Tab -->
+                <div id="quiz-tab" class="tab-content">
+                    <div class="quiz-section">
+                        <div class="quiz-controls">
+                            <h2>Test Your Knowledge</h2>
+                            <div class="quiz-settings">
+                                <div class="form-group">
+                                    <label class="form-label">Quiz Type:</label>
+                                    <select id="quizType" class="form-control">
+                                        <option value="botanical">Botanical Names</option>
+                                        <option value="family">Plant Families</option>
+                                        <option value="chromosomes">Chromosome Numbers</option>
+                                        <option value="mixed">Mixed Questions</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Focus on Family:</label>
+                                    <select id="quizFamily" class="form-control">
+                                        <option value="">All Families</option>
+                                    </select>
+                                </div>
+                                <button id="startQuizBtn" class="btn btn--primary">Start Quiz</button>
+                            </div>
+                        </div>
+
+                        <div id="quizContainer" class="quiz-container hidden">
+                            <div class="quiz-progress">
+                                <div class="quiz-score">
+                                    <span>Score: <span id="quizScore">0</span>/<span id="quizTotal">0</span></span>
+                                    <span>Question: <span id="currentQuestion">1</span>/10</span>
+                                </div>
+                            </div>
+
+                            <div class="quiz-question">
+                                <h3 id="questionText"></h3>
+                                <div id="answerOptions" class="answer-options">
+                                    <!-- Answer options will be populated by JavaScript -->
+                                </div>
+                                <div id="questionFeedback" class="question-feedback hidden">
+                                    <!-- Feedback will be shown here -->
+                                </div>
+                                <button id="nextQuestionBtn" class="btn btn--primary hidden">Next Question</button>
+                                <button id="finishQuizBtn" class="btn btn--primary hidden">View Results</button>
+                            </div>
+                        </div>
+
+                        <div id="quizResults" class="quiz-results hidden">
+                            <h3>Quiz Complete!</h3>
+                            <div class="quiz-final-score">
+                                <p>Your Score: <span id="finalScore"></span></p>
+                                <p id="scoreMessage"></p>
+                            </div>
+                            <button id="retakeQuizBtn" class="btn btn--secondary">Take Another Quiz</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Random Vegetable Modal -->
+        <div id="randomModal" class="modal hidden">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Random Vegetable Study Card</h3>
+                    <button id="closeModalBtn" class="modal-close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="randomVegetableCard" class="random-card">
+                        <!-- Random vegetable content will be populated here -->
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button id="nextRandomBtn" class="btn btn--primary">Next Random</button>
+                    <button id="closeRandomBtn" class="btn btn--secondary">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
